@@ -1,8 +1,13 @@
 # Swing-Direction-Changing Mechanism of a Single-Rod Brachiation 
 
+<br><br>
+
 ## Robot
 
 ![Robot mechanism](./robot_overView_2.svg)
+
+
+<br><br>
 
 ## Continuous Locomotion Experiment
 
