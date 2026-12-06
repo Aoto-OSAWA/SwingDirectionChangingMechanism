@@ -18,7 +18,9 @@ The experimental procedure was as follows:
 
 (5) Grasp Bar 3 and release Bar 2.
 
-https://github.com/user-attachments/assets/bcd10e8c-4216-48ca-a32d-8d86dab6360e
+<video src="https://github.com/user-attachments/assets/bcd10e8c-4216-48ca-a32d-8d86dab6360e" width="500" controls muted></video>
+
+
 
 
 
