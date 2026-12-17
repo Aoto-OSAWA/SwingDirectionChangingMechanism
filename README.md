@@ -14,11 +14,11 @@ https://github.com/user-attachments/assets/6e3f9a14-aa1d-43a8-bdff-2f05464aae3a
 
 <br><br>
 
-## [ Video 2 ] : Continuous swing direction change over 
+## [ Video 2 ] : Continuous swing direction change over 180 deg using a ramp signal
 
 https://github.com/user-attachments/assets/5460b3f2-e860-4b5a-8f68-c6af93aab222
 
-180 deg using a ramp signal
+
 
 
 
