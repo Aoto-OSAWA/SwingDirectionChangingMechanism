@@ -22,7 +22,7 @@ The experimental procedure was as follows:
 
 (2) Start pendulum excitation and approach Bar 2.
 
-(3) Grasp Bar 2 and release Bar 1 and initiate the swing direction change.
+(3) Grasp Bar 2 and release Bar 1 and start the swing direction change.
 
 (4) Continue excitation and approach Bar 3.
 
