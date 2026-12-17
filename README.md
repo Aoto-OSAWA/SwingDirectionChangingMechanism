@@ -29,6 +29,7 @@ https://github.com/user-attachments/assets/5460b3f2-e860-4b5a-8f68-c6af93aab222
 The robot moved from Bar 1 to Bar 3 via Bar 2. Bars 1 and 2 are arranged in parallel, while Bar 3 is positioned such that its orientation differs from that of Bar 2 by 45 deg.
 
 The experimental procedure was as follows:
+
 (1) Lift the robot while grasping Bar 1 to provide an initial swing amplitude.
 
 (2) Start pendulum excitation and approach Bar 2.
