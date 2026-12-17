@@ -30,6 +30,7 @@ The robot moved from Bar 1 to Bar 3 via Bar 2. Bars 1 and 2 are arranged in para
 
 The experimental procedure was as follows:
 
+
 (1) Lift the robot while grasping Bar 1 to provide an initial swing amplitude.
 
 (2) Start pendulum excitation and approach Bar 2.
