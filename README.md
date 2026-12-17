@@ -2,9 +2,9 @@
 
 <br><br>
 
-## [ Video 1 ] : Continuous Direction Changing Experiment over 180deg
+## [ Video 1 ] : Excitation behavior of an extensible single-rod brachiation robot
 
-
+https://github.com/user-attachments/assets/ce5b80a4-ef7e-45b4-8b48-8e17c4b33c36
 
 
 
@@ -13,7 +13,13 @@
 
 <br><br>
 
-## [ Video 2 ] : Continuous Locomotion Experiment
+## [ Video 2 ] : Continuous Direction Changing Experiment over 180deg
+
+
+
+<br><br>
+
+## [ Video 3 ] : Continuous Locomotion Experiment
 
 The robot moved from Bar 1 to Bar 3 via Bar 2. Bars 1 and 2 are arranged in parallel, while Bar 3 is positioned such that its orientation differs from that of Bar 2 by 45 deg.
 
