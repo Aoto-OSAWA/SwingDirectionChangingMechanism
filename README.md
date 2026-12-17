@@ -4,10 +4,11 @@
 
 ## [ Video 1 ] : Excitation behavior of an extensible single-rod brachiation robot
 
+
 https://github.com/user-attachments/assets/ce5b80a4-ef7e-45b4-8b48-8e17c4b33c36
 
 
-
+https://github.com/user-attachments/assets/6e3f9a14-aa1d-43a8-bdff-2f05464aae3a
 
 
 
