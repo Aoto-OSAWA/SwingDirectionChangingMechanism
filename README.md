@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://aoto-osawa.github.io/SwingDirectionChangingMechanism/3d-viewer/">
-    <img src="robot_overView_2.svg" width="700">
+    <img src="robot.png" width="700">
   </a>
 </p>
 
@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://aoto-osawa.github.io/SwingDirectionChangingMechanism/3d-viewer-color/">
-    <img src="robot_overView_2.svg" width="700">
+    <img src="robot_color.png" width="700">
   </a>
 </p>
 
