@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -57,18 +58,30 @@
 </header>
 
 <main>
-<model-viewer
-  src="./Assembly6_github_color.glb"
-  alt="Brachiation Robot 3D Model"
-  camera-controls
-  touch-action="pan-y"
-  shadow-intensity="1"
-  exposure="1"
-  environment-image="neutral"
-  camera-orbit="45deg 65deg auto"
-  field-of-view="30deg"
-  loading="eager">
-</model-viewer>
+
+  <model-viewer
+    src="./Assembly6_github_color.glb"
+    alt="Brachiation Robot 3D Model"
+
+    camera-controls
+    touch-action="pan-y"
+
+    interaction-prompt="auto"
+
+    shadow-intensity="1"
+    exposure="1"
+
+    environment-image="neutral"
+
+    camera-orbit="45deg 65deg auto"
+    field-of-view="30deg"
+
+    min-camera-orbit="auto 0deg auto"
+    max-camera-orbit="auto 180deg auto"
+
+    loading="eager">
+
+  </model-viewer>
 
 </main>
 
