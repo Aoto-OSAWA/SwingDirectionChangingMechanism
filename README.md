@@ -29,7 +29,7 @@
 ## Robot Structure
 
 ![Over view](robot_overView_2.svg)
-![Over view](Robot Structure.svg)
+![Over view](RobotStructure.svg)
 
 
 <br><br>
