@@ -1,1 +1,457 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brachiation Robot 3D Viewer</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+header {
+  padding: 15px 22px;
+  background: #222;
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 12px;
+  padding: 12px;
+}
+#viewer {
+  height: 75vh;
+  min-height: 450px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.panel {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-y: auto;
+}
+.control {
+  margin-bottom: 22px;
+}
+label {
+  display: block;
+  margin: 8px 0;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px;
+}
+input[type=range] {
+  padding: 0;
+}
+.value {
+  text-align: right;
+  font-weight: bold;
+}
+button {
+  width: 100%;
+  padding: 10px;
+  cursor: pointer;
+}
+small {
+  color: #666;
+}
+@media(max-width:750px) {
+  main { grid-template-columns: 1fr; }
+  #viewer { height: 55vh; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Brachiation Robot 3D Viewer</h2>
+</header>
+
+<main>
+  <div id="viewer"></div>
+
+  <div class="panel">
+
+    <h3>Robot Motion Control</h3>
+
+    <div class="control">
+      <label>1. Extension</label>
+      <select id="extensionNode"></select>
+      <label>Extension length</label>
+      <input id="extension" type="range"
+        min="560" max="740" value="560">
+      <div class="value" id="extensionValue">560 mm</div>
+      <label>Translation axis</label>
+      <select id="extensionAxis">
+        <option value="x">X</option>
+        <option value="y">Y</option>
+        <option value="z">Z</option>
+      </select>
+    </div>
+
+    <hr>
+
+    <div class="control">
+      <label>2. Yaw Axis Rotation</label>
+      <select id="yawNode"></select>
+      <label>Yaw angle</label>
+      <input id="yaw" type="range"
+        min="-180" max="180" value="0">
+      <div class="value" id="yawValue">0°</div>
+      <label>Rotation axis</label>
+      <select id="yawAxis">
+        <option value="x">X</option>
+        <option value="y" selected>Y</option>
+        <option value="z">Z</option>
+      </select>
+      <label>Pivot position (X, Y, Z)</label>
+      <div id="yawPivot"></div>
+    </div>
+
+    <hr>
+
+    <div class="control">
+      <label>3. Pendulum Axis Rotation</label>
+      <select id="pendulumNode"></select>
+      <label>Pendulum angle</label>
+      <input id="pendulum" type="range"
+        min="-120" max="120" value="0">
+      <div class="value" id="pendulumValue">0°</div>
+      <label>Rotation axis</label>
+      <select id="pendulumAxis">
+        <option value="x">X</option>
+        <option value="y" selected>Y</option>
+        <option value="z">Z</option>
+      </select>
+      <label>Pivot position (X, Y, Z)</label>
+      <div id="pendulumPivot"></div>
+    </div>
+
+    <hr>
+
+    <button id="reset">Reset all movements</button>
+
+    <p><small>
+      Select the target assembly and adjust the pivot
+      coordinates to match the actual mechanical joint.
+    </small></p>
+
+    <h3>GLB Node List</h3>
+    <select id="nodeList" size="8"></select>
+
+  </div>
+</main>
+
+<script type="module">
+
+import * as THREE from 'three';
+import { GLTFLoader } from
+'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from
+'three/addons/controls/OrbitControls.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf5f5f5);
+
+const camera = new THREE.PerspectiveCamera(
+  45, 1, 0.001, 100
+);
+camera.position.set(1.5, 1.2, 2);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
+});
+renderer.setPixelRatio(window.devicePixelRatio);
+document.getElementById('viewer').appendChild(
+  renderer.domElement
+);
+
+const controls = new OrbitControls(
+  camera, renderer.domElement
+);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(
+  0xffffff, 0x888888, 2
+));
+
+const light = new THREE.DirectionalLight(
+  0xffffff, 2
+);
+light.position.set(2, 3, 4);
+scene.add(light);
+
+const loader = new GLTFLoader();
+
+let robot;
+let nodes = [];
+
+const motions = {
+  extension: null,
+  yaw: null,
+  pendulum: null
+};
+
+function resize() {
+  const box = document.getElementById('viewer');
+  const w = box.clientWidth;
+  const h = box.clientHeight;
+
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+loader.load('./Assembly6_github.glb', gltf => {
+
+  robot = gltf.scene;
+  scene.add(robot);
+
+  robot.updateMatrixWorld(true);
+
+  robot.traverse(obj => {
+    if (obj.name) nodes.push(obj);
+  });
+
+  const list = document.getElementById('nodeList');
+
+  nodes.forEach(obj => {
+    const option = document.createElement('option');
+    option.textContent = obj.name;
+    option.value = obj.uuid;
+    list.appendChild(option);
+  });
+
+  ['extensionNode','yawNode','pendulumNode']
+    .forEach(id => {
+      const select = document.getElementById(id);
+
+      nodes.forEach(obj => {
+        const option = document.createElement('option');
+        option.textContent = obj.name;
+        option.value = obj.uuid;
+        select.appendChild(option);
+      });
+    });
+
+  // 初期候補。必要に応じて画面から変更
+  setCandidate('extensionNode',
+    'Assembly6_github_Extension:1');
+
+  createMotion('extension', 'extensionNode', 'translate');
+  createMotion('yaw', 'yawNode', 'rotate');
+  createMotion('pendulum', 'pendulumNode', 'rotate');
+
+  frameModel();
+
+}, undefined, error => {
+  console.error(error);
+  alert('GLB model could not be loaded.');
+});
+
+function setCandidate(id, name) {
+  const select = document.getElementById(id);
+  const found = nodes.find(n => n.name === name);
+  if (found) select.value = found.uuid;
+}
+
+function frameModel() {
+  const box = new THREE.Box3().setFromObject(robot);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  controls.target.copy(center);
+
+  camera.position.copy(center).add(
+    new THREE.Vector3(
+      size.length() * 0.8,
+      size.length() * 0.6,
+      size.length() * 1.2
+    )
+  );
+
+  controls.update();
+}
+
+function createMotion(type, selectId, mode) {
+  const select = document.getElementById(selectId);
+
+  const slider = document.getElementById(type);
+  const axisSelect = document.getElementById(type + 'Axis');
+
+  const pivot = new THREE.Group();
+  scene.add(pivot);
+
+  motions[type] = {
+    target: null,
+    pivot,
+    mode,
+    basePosition: null,
+    axis: axisSelect
+  };
+
+  select.addEventListener('change', () => {
+    assignTarget(type, select.value);
+  });
+
+  slider.addEventListener('input', update);
+
+  axisSelect.addEventListener('change', update);
+
+  if (type !== 'extension') {
+    makePivotInputs(type);
+  }
+
+  function update() {
+    const m = motions[type];
+    if (!m.target) return;
+
+    const value = Number(slider.value);
+
+    document.getElementById(type + 'Value').textContent =
+      type === 'extension' ? value + ' mm' : value + '°';
+
+    const axis = new THREE.Vector3(
+      axisSelect.value === 'x' ? 1 : 0,
+      axisSelect.value === 'y' ? 1 : 0,
+      axisSelect.value === 'z' ? 1 : 0
+    );
+
+    if (mode === 'translate') {
+      m.target.position.copy(m.basePosition);
+      m.target.position.addScaledVector(
+        axis,
+        (value - 560) / 1000
+      );
+    } else {
+      m.pivot.rotation.set(0, 0, 0);
+      m.pivot.rotateOnAxis(
+        axis,
+        THREE.MathUtils.degToRad(value)
+      );
+    }
+  }
+
+  mUpdate[type] = update;
+}
+
+const mUpdate = {};
+
+function assignTarget(type, uuid) {
+  const m = motions[type];
+  if (!m || !robot) return;
+
+  const target = nodes.find(n => n.uuid === uuid);
+  if (!target) return;
+
+  // Restore previously selected object
+  if (m.target) {
+    if (m.mode === 'rotate') {
+      scene.attach(m.target);
+    } else {
+      m.target.position.copy(m.basePosition);
+    }
+  }
+
+  m.target = target;
+
+  robot.updateMatrixWorld(true);
+  scene.attach(target);
+
+  if (m.mode === 'translate') {
+    m.basePosition = target.position.clone();
+  } else {
+    const world = new THREE.Vector3();
+    target.getWorldPosition(world);
+
+    const fields = getPivotFields(type);
+    const values = fields.map(f =>
+      Number(f.value)
+    );
+
+    const hasCustom = fields.some(f => f.dataset.edited === '1');
+
+    m.pivot.position.copy(
+      hasCustom
+        ? new THREE.Vector3(...values)
+        : world
+    );
+
+    m.pivot.rotation.set(0, 0, 0);
+    m.pivot.attach(target);
+  }
+
+  if (mUpdate[type]) mUpdate[type]();
+}
+
+function makePivotInputs(type) {
+  const container = document.getElementById(type + 'Pivot');
+
+  ['X','Y','Z'].forEach((axis, i) => {
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.step = '0.001';
+    input.placeholder = axis + ' coordinate (m)';
+    input.dataset.axis = axis;
+    input.addEventListener('input', () => {
+      input.dataset.edited = '1';
+      assignTarget(type,
+        document.getElementById(type + 'Node').value);
+    });
+    container.appendChild(input);
+  });
+}
+
+function getPivotFields(type) {
+  return [...document.getElementById(type + 'Pivot').children];
+}
+
+document.getElementById('nodeList')
+.addEventListener('change', e => {
+  const obj = nodes.find(n => n.uuid === e.target.value);
+  if (obj) {
+    console.log('Selected node:', obj.name, obj);
+  }
+});
+
+document.getElementById('reset').onclick = () => {
+  ['extension','yaw','pendulum'].forEach(type => {
+    const slider = document.getElementById(type);
+    slider.value = type === 'extension' ? 560 : 0;
+    if (mUpdate[type]) mUpdate[type]();
+  });
+};
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+</script>
+</body>
+</html>
+
