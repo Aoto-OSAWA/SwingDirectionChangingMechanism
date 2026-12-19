@@ -1,18 +1,23 @@
 # Swing-Direction-Changing Mechanism of a Single-Rod Brachiation 
 
 <br><br>
-## 3D Robot Model
+## 3D Robot Models
+
+### Original Model
 
 <p align="center">
   <a href="https://aoto-osawa.github.io/SwingDirectionChangingMechanism/3d-viewer/">
-    <img src="robot.png" width="700">
+    <img src="robot_overView_2.svg" width="700">
   </a>
 </p>
 
-<p align="center">
-  <i>Click the image to view and rotate the interactive 3D model.</i>
-</p>
+### Color Model
 
+<p align="center">
+  <a href="https://aoto-osawa.github.io/SwingDirectionChangingMechanism/3d-viewer-color/">
+    <img src="robot_overView_2.svg" width="700">
+  </a>
+</p>
 
 <br><br>
 
