@@ -1,6 +1,7 @@
 # Swing-Direction-Changing Mechanism of a Single-Rod Brachiation 
 
 <br><br>
+
 ## 3D Robot Models
 <p align="center">
   <i>Click the image to view and rotate the interactive 3D model.</i>
@@ -21,6 +22,14 @@
     <img src="robot_color.png" width="700">
   </a>
 </p>
+
+
+<br><br>
+
+## 3D Robot Models
+
+![Over view](robot_overView_2.svg)
+
 
 <br><br>
 
