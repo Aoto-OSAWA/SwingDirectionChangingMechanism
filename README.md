@@ -26,9 +26,10 @@
 
 <br><br>
 
-## 3D Robot Models
+## Robot Structure
 
 ![Over view](robot_overView_2.svg)
+![Over view](Robot Structure.svg)
 
 
 <br><br>
