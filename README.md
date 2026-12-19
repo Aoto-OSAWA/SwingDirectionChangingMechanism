@@ -2,7 +2,9 @@
 
 <br><br>
 ## 3D Robot Models
-
+<p align="center">
+  <i>Click the image to view and rotate the interactive 3D model.</i>
+</p>
 ### Original Model
 
 <p align="center">
