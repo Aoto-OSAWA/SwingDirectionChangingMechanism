@@ -15,7 +15,7 @@
   </a>
 </p>
 
-### Color Model
+### Colored Model
 
 <p align="center">
   <a href="https://aoto-osawa.github.io/SwingDirectionChangingMechanism/3d-viewer-color/">
