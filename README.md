@@ -1,4 +1,4 @@
-# Swing-Direction-Changing Mechanism of a Single-Rod Brachiation 
+# Single-Rod Brachiation Robot with a Swing-Direction-Changing Mechanism
 
 <br><br>
 
